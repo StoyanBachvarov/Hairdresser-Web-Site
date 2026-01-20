@@ -179,13 +179,16 @@ function initGalleryLightbox() {
 
 function openLightbox(index) {
     const lightbox = document.getElementById('lightbox');
-    const lightboxImage = document.querySelector('.lightbox-content');
+    const lightboxContent = document.querySelector('.lightbox-content');
     const galleryItems = document.querySelectorAll('.gallery-item');
     
-    if (lightbox) {
-        lightboxImage.textContent = `Image ${index + 1}`;
-        lightbox.style.display = 'block';
-        document.body.style.overflow = 'hidden';
+    if (lightbox && lightboxContent && galleryItems[index]) {
+        const img = galleryItems[index].querySelector('img');
+        if (img) {
+            lightboxContent.innerHTML = `<img src="${img.src}" alt="${img.alt}">`;
+            lightbox.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
     }
 }
 
