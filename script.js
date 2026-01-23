@@ -30,7 +30,7 @@ navLinks.forEach(link => {
     });
 });
 
-// Smooth scrolling for navigation links
+// Smooth scrolling for anchor links on the same page
 navLinks.forEach(link => {
     link.addEventListener('click', function(e) {
         const href = this.getAttribute('href');
@@ -44,22 +44,12 @@ navLinks.forEach(link => {
     });
 });
 
-// Active link highlight on scroll
-window.addEventListener('scroll', () => {
-    let current = '';
-    const sections = document.querySelectorAll('section[id]');
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (scrollY >= sectionTop - 200) {
-            current = section.getAttribute('id');
-        }
-    });
-
+// Active link highlight based on current page
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
+        const href = link.getAttribute('href');
+        if (href === currentPage || (currentPage === '' && href === 'home.html')) {
             link.classList.add('active');
         }
     });

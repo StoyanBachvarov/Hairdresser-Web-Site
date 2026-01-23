@@ -213,10 +213,26 @@ header .container {
     font-size: 0.95rem;
 }
 
+.service-card.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.service-card.card-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(139, 90, 142, 0.3);
+}
+
+.service-card.card-link h3,
+.service-card.card-link p {
+    pointer-events: none;
+}
+
 /* Gallery Grid */
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
     margin-top: 1.5rem;
 }
@@ -317,6 +333,8 @@ footer {
     border-radius: 10px;
     width: 90%;
     max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
     animation: slideDown 0.3s ease;
 }
