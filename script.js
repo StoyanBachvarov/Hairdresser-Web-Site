@@ -1,3 +1,8 @@
+// Initialize EmailJS
+function initEmailJS() {
+    emailjs.init("YOUR_PUBLIC_KEY"); // You'll get this from EmailJS
+}
+
 // Mobile Menu Toggle
 const navMenu = document.querySelector('.nav-menu');
 const navLinks = document.querySelectorAll('.nav-link');
@@ -156,6 +161,49 @@ function isValidPhone(phone) {
     return phoneRegex.test(phone);
 }
 
+// Send booking confirmation email
+function sendBookingEmail(form) {
+    const submitBtn = form.querySelector('.submit-btn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    const serviceMap = {
+        'haircut': 'Haircut & Styling - $45',
+        'coloring': 'Hair Coloring - $75',
+        'treatment': 'Hair Treatment - $60',
+        'package': 'Full Package - $150'
+    };
+
+    const templateParams = {
+        to_email: form.email.value,
+        customer_name: form.name.value,
+        service: serviceMap[form.service.value] || form.service.value,
+        appointment_date: form.date.value,
+        appointment_time: form.time.value || 'Not specified',
+        phone: form.phone.value,
+        notes: form.notes.value || 'None',
+        salon_phone: '(555) 123-4567',
+        salon_email: 'info@premiersalon.com'
+    };
+
+    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+        .then(function(response) {
+            console.log('SUCCESS!', response.status, response.text);
+            alert('Booking confirmed! A confirmation email has been sent to ' + form.email.value);
+            form.reset();
+            closeBookingModal();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Book Appointment';
+        }, function(error) {
+            console.log('FAILED...', error);
+            alert('Booking submitted, but email could not be sent. Please check your email address.');
+            form.reset();
+            closeBookingModal();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Book Appointment';
+        });
+}
+
 // Gallery Lightbox
 function initGalleryLightbox() {
     const galleryItems = document.querySelectorAll('.gallery-item');
@@ -222,6 +270,7 @@ function initScrollAnimations() {
 
 // Initialize everything when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
+    initEmailJS();
     createMobileMenu();
     initGalleryLightbox();
     initScrollAnimations();
@@ -233,10 +282,7 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             
             if (validateBookingForm(this)) {
-                // Show success message
-                alert('Booking request submitted! We will contact you soon.');
-                this.reset();
-                closeBookingModal();
+                sendBookingEmail(this);
             }
         });
     }

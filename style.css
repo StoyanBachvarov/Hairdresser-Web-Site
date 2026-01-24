@@ -48,6 +48,21 @@ header .container {
     font-weight: 600;
 }
 
+.logo a {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.logo a:hover {
+    transform: scale(1.05);
+}
+
+.logo a h1 {
+    margin: 0;
+}
+
 .navbar {
     flex-grow: 1;
     display: flex;
